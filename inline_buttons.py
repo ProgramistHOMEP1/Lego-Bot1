@@ -33,3 +33,19 @@ cansel = InlineKeyboardMarkup(inline_keyboard=[
 [InlineKeyboardButton(text="Отмена действия", callback_data="btn_cansel")]
 
 ])
+
+def new_minifigures_wishlist_keyboard(wish_lists):
+    keyboard = []
+    for wish_list in wish_lists:
+        button = [InlineKeyboardButton(text=wish_list['name'], callback_data=f"new_minifigure_to_{wish_list['name']}")]
+        keyboard.append(button)
+        all_wishlists = InlineKeyboardMarkup(inline_keyboard=keyboard)
+    return all_wishlists
+
+
+
+# Домашнее задание:
+
+# После заполнения списка кнопок необходимо создать клавиатуру InlineKeyboardMarkup и вернуть её в качестве результата работы
+
+# + попробовать применить при добавлении фигурки в вш

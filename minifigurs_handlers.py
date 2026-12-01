@@ -16,7 +16,11 @@ import os
 from picture_utils import crop_to_rectangle, paste_picture_to_wishlist
 from os import remove
 from picture_utils import set_wish_list_image_name
-from inline_buttons import cansel
+from inline_buttons import cansel, new_minifigures_wishlist_keyboard
+
+
+
+
 
 minifigurs_router = Router()
 
@@ -26,14 +30,14 @@ async def command_ping(action):
 
 @minifigurs_router.callback_query(F.data == "btn_add_minifigure_to_wishlist")
 async def process_name(action,state: FSMContext):
-    await action.message.edit_text(f"Выберите виш-лист в который хотите добавить минифигурку",reply_markup=cansel)
     user = db_users.find_one(filter={
         "tg_id": action.from_user.id
     })
-    names = ""
+    names = []
     for wish_list in user["wish_lists"]:
-        names =  names + f"- `{wish_list['name']}` \n"
-    await action.message.edit_text(f"Ваши виш-листы: \n\n{names}",reply_markup=cansel,parse_mode="Markdown")
+        # names =  [names + f"- `{wish_list['name']}` \n"]
+        names.apppend(wish_list['name'])
+    await action.message.edit_text(f"Выберите вишлиста, в который хотите добавить минифигурку",reply_markup=new_minifigures_wishlist_keyboard(wish_lists=names),parse_mode="Markdown")
     await state.set_state(States.waiting_wishlist_name_to_add_minifigure)
 
 
