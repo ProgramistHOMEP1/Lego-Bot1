@@ -37,6 +37,7 @@ async def process_name(action,state: FSMContext):
     for wish_list in user["wish_lists"]:
         # names =  [names + f"- `{wish_list['name']}` \n"]
         names.append(wish_list['name'])
+    await action.message.answer(str(names))
     await action.message.edit_text(f"Выберите вишлиста, в который хотите добавить минифигурку",reply_markup=new_minifigures_wishlist_keyboard(wish_lists=names),parse_mode="Markdown")
     await state.set_state(States.waiting_wishlist_name_to_add_minifigure)
 
