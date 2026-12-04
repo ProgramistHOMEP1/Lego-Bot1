@@ -44,27 +44,26 @@ async def process_name(action,state: FSMContext):
 
 @minifigurs_router.callback_query(F.data.startswith("new_minifigure_to_"))
 async def process_name(action,state: FSMContext):
-    print(action)
-    print(action.data)
-#     user = db_users.find_one(filter={
-#         "tg_id": action.from_user.id
-#     })
-# # -------------Добавление фигурки в виш лист-------------
-#     find_wish_list = ""
-#     for wish_list in user["wish_lists"]:
-#         if wish_list["name"]==action.text:
-#             find_wish_list = wish_list
-#             break
-#     if find_wish_list=="":
-#             await action.answer_photo(FSInputFile("Sistemimages/Обезьянкасреднийпалец.jpg"),caption="Пеши граматно, балбес!",reply_markup=cansel)
-#             return None
-#     if len(os.listdir(f"users_minifigures_photos/{action.from_user.id}/{action.text}"))<30:
-#         await action.message.answer(f"Отправьте фотографию минифигурки, которую хотите добавить в виш-лист «{action.text}»",reply_markup=cansel)
-#         await state.set_state(States.waiting_minifigure_picture_to_add)
-#         await state.update_data(wish_list_name=action.text)
-#     else:
-#         await action.message.answer(f"Извините, похоже в Вашем виш-листе «{action.message.text}» закончилось место для новых минифигурок!\n Удалите минифигурки из этого виш-листа, или добавьте новый виш-лист!",reply_markup=main_inline_keyboard)
-#         await state.clear()
+    wish_list_name = action.data.replace("new_minifigure_to_", "")
+    user = db_users.find_one(filter={
+        "tg_id": action.from_user.id
+    })
+# -------------Добавление фигурки в виш лист-------------
+    find_wish_list = ""
+    for wish_list in user["wish_lists"]:
+        if wish_list["name"]==wish_list_name:
+            find_wish_list = wish_list
+            break
+    if find_wish_list=="":
+            await action.message.answer_photo(FSInputFile("Sistemimages/Обезьянкасреднийпалец.jpg"),caption="Пеши граматно, балбес!",reply_markup=cansel)
+            return None
+    if len(os.listdir(f"users_minifigures_photos/{action.from_user.id}/{wish_list_name}"))<30:
+        await action.message.answer(f"Отправьте фотографию минифигурки, которую хотите добавить в виш-лист «{wish_list_name}»",reply_markup=cansel)
+        await state.set_state(States.waiting_minifigure_picture_to_add)
+        await state.update_data(wish_list_name=wish_list_name)
+    else:
+        await action.message.answer(f"Извините, похоже в Вашем виш-листе «{wish_list_name}» закончилось место для новых минифигурок!\n Удалите минифигурки из этого виш-листа, или добавьте новый виш-лист!",reply_markup=main_inline_keyboard)
+        await state.clear()
 
 @minifigurs_router.message(States.waiting_minifigure_picture_to_add)
 async def process_name(action,state: FSMContext):
