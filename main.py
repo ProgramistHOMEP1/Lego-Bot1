@@ -47,8 +47,7 @@ async def command_start(action):
 
 # Домашнее задание:
 
-# 1) Перевести главное меню на инлайн кнопки
-# 2) Перевести меню функций фигурок на инлайн кнопки
+# Обрабатывать нажатия через F.data.startswith(), так как все кнопки вишлистов имеют общую начальную часть
 
 @mydispatcher.callback_query(F.data == "btn_main_menu")
 async def command_ping(action):
