@@ -28,6 +28,9 @@ minifigurs_router = Router()
 async def command_ping(action):
     await action.answer(f"Функции минифигурок",reply_markup=minifigures_keyboard)
 
+
+# -------------Добавление фигурки в виш лист-------------
+
 @minifigurs_router.callback_query(F.data == "btn_add_minifigure_to_wishlist")
 async def process_name(action,state: FSMContext):
     user = db_users.find_one(filter={
@@ -48,7 +51,7 @@ async def process_name(action,state: FSMContext):
     user = db_users.find_one(filter={
         "tg_id": action.from_user.id
     })
-# -------------Добавление фигурки в виш лист-------------
+
     find_wish_list = ""
     for wish_list in user["wish_lists"]:
         if wish_list["name"]==wish_list_name:
@@ -58,11 +61,11 @@ async def process_name(action,state: FSMContext):
             await action.message.answer_photo(FSInputFile("Sistemimages/Обезьянкасреднийпалец.jpg"),caption="Пеши граматно, балбес!",reply_markup=cansel)
             return None
     if len(os.listdir(f"users_minifigures_photos/{action.from_user.id}/{wish_list_name}"))<30:
-        await action.message.answer(f"Отправьте фотографию минифигурки, которую хотите добавить в виш-лист «{wish_list_name}»",reply_markup=cansel)
+        await action.message.edit_text(f"Отправьте фотографию минифигурки, которую хотите добавить в виш-лист «{wish_list_name}»",reply_markup=cansel)
         await state.set_state(States.waiting_minifigure_picture_to_add)
         await state.update_data(wish_list_name=wish_list_name)
     else:
-        await action.message.answer(f"Извините, похоже в Вашем виш-листе «{wish_list_name}» закончилось место для новых минифигурок!\n Удалите минифигурки из этого виш-листа, или добавьте новый виш-лист!",reply_markup=main_inline_keyboard)
+        await action.message.edit_text(f"Извините, похоже в Вашем виш-листе «{wish_list_name}» закончилось место для новых минифигурок!\n Удалите минифигурки из этого виш-листа, или добавьте новый виш-лист!",reply_markup=main_inline_keyboard)
         await state.clear()
 
 @minifigurs_router.message(States.waiting_minifigure_picture_to_add)
@@ -82,33 +85,35 @@ async def process_name(action,state: FSMContext):
         path_to_wishlist=f"users_minifigures_photos/{action.from_user.id}/{full_data['wish_list_name']}/wishlist.png")
 
     await state.clear()
-    await action.answer(f"Минифигурка успешно добавлена в виш-лист «{full_data['wish_list_name']}»!",reply_markup=minifigures_keyboard)
+    await action.message.edit_text(f"Минифигурка успешно добавлена в виш-лист «{full_data['wish_list_name']}»!",reply_markup=minifigures_keyboard)
 
 # ----------------------------------------УДАЛЕНИЕ ФИГУРКИ ИЗ ВИШ ЛИСТА-----------------
-@minifigurs_router.message(F.text=="Удалить фигурку из виш-листа")
+@minifigurs_router.callback_query(F.data == ("btn_delete_minifigure_from_wishlist"))
 async def process_name(action,state: FSMContext):
-    await action.answer(f"Выберите виш-лист из которого хотите удалить минифигурку",reply_markup=cansel)
+    await action.message.edit_text(f"Выберите виш-лист из которого хотите удалить минифигурку",reply_markup=cansel)
     user = db_users.find_one(filter={
         "tg_id": action.from_user.id
     })
     names = ""
     for wish_list in user["wish_lists"]:
         names =  names + f"- `{wish_list['name']}` \n"
-    await action.answer(f"Ваши виш-листы: \n\n{names}",reply_markup=cansel,parse_mode="Markdown")
+    await action.message.edit_text(f"Ваши виш-листы: \n\n{names}",reply_markup=cansel,parse_mode="Markdown")
     await state.set_state(States.waiting_wishlist_name_to_delite_minifigure)
 
-@minifigurs_router.message(States.waiting_wishlist_name_to_delite_minifigure)
+@minifigurs_router.callback_query(F.data.startswith("dalete_minifigures_from_"))
 async def process_name(action: Message,state: FSMContext):
     path = (f"users_minifigures_photos/{action.from_user.id}")
     everything_about_user = (os.listdir(path))
     if action.text in everything_about_user:
         wishlist_message = await action.answer_photo(FSInputFile(f"users_minifigures_photos/{action.from_user.id}/{action.text}/wishlist.png"),reply_markup=minifigures_keyboard)
         await state.update_data(wishlist_message_id=wishlist_message.message_id)
-        await action.answer(f"Введите номер фигурки которую хотите удалить",reply_markup=cansel)
+        await action.message.edit_text(f"Введите номер фигурки которую хотите удалить",reply_markup=cansel)
         await state.set_state(States.waiting_minifigure_number_to_delite)
         await state.update_data(wish_list_name=action.text)
     else:
-        await action.answer(f"Извините, похоже такого виш-листа не существует!",reply_markup=minifigures_keyboard)
+        await action.message.edit_text(f"Извините, похоже такого виш-листа не существует!",reply_markup=minifigures_keyboard)
+
+
 @minifigurs_router.message(States.waiting_minifigure_number_to_delite)
 async def process_name(action,state: FSMContext):
     full_data = await state.get_data()
@@ -127,4 +132,4 @@ async def process_name(action,state: FSMContext):
                 path_to_picture=f"users_minifigures_photos/{action.from_user.id}/{full_data['wish_list_name']}/{picture_name}",
                 number=index,
                 path_to_wishlist=f"users_minifigures_photos/{action.from_user.id}/{full_data['wish_list_name']}/wishlist.png")
-    await action.answer(f"Фигурка с номером {action.text} из виш-листа {full_data['wish_list_name']} удалена!",reply_markup=minifigures_keyboard)
+    await action.message.edit_text(f"Фигурка с номером {action.text} из виш-листа {full_data['wish_list_name']} удалена!",reply_markup=minifigures_keyboard)
