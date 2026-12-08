@@ -44,7 +44,7 @@ def new_minifigures_wishlist_keyboard(wish_lists):
     return all_wishlists
 
 
-def dalete_minifigures_from_wishlist_keyboard(wish_lists):
+def delete_minifigures_from_wishlist_keyboard(wish_lists):
     keyboard = []
     for wish_list in wish_lists:
         button = [InlineKeyboardButton(text=wish_list, callback_data=f"dalete_minifigures_from_{wish_list}")]
