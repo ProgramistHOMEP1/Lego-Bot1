@@ -106,7 +106,7 @@ async def process_name(action: Message,state: FSMContext):
     path = (f"users_minifigures_photos/{action.from_user.id}")
     everything_about_user = (os.listdir(path))
     if wish_list_name in everything_about_user:
-        wishlist_message = await action.answer_photo(FSInputFile(f"users_minifigures_photos/{action.from_user.id}/{wish_list_name}/wishlist.png"),reply_markup=minifigures_keyboard)
+        wishlist_message = await action.message.answer_photo(FSInputFile(f"users_minifigures_photos/{action.from_user.id}/{wish_list_name}/wishlist.png"),reply_markup=minifigures_keyboard)
         await state.update_data(wishlist_message_id=wishlist_message.message_id)
         await action.message.edit_text(f"Введите номер фигурки которую хотите удалить",reply_markup=cansel)
         await state.set_state(States.waiting_minifigure_number_to_delite)
