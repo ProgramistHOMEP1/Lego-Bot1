@@ -1,6 +1,6 @@
 import asyncio
 from aiogram import Router, F
-from aiogram.types import BotCommand, FSInputFile, Message
+from aiogram.types import BotCommand, FSInputFile, Message, InputMediaPhoto
 from aiogram import types
 from random import choice
 from random import randint,choice
@@ -106,9 +106,9 @@ async def process_name(action: Message,state: FSMContext):
     path = (f"users_minifigures_photos/{action.from_user.id}")
     everything_about_user = (os.listdir(path))
     if wish_list_name in everything_about_user:
-        wishlist_message = await action.message.answer_photo(FSInputFile(f"users_minifigures_photos/{action.from_user.id}/{wish_list_name}/wishlist.png"),reply_markup=minifigures_keyboard)
+        media = InputMediaPhoto(media=FSInputFile(f"users_minifigures_photos/{action.from_user.id}/{wish_list_name}/wishlist.png"),caption="Выберите номер минифигурки для удаления")
+        wishlist_message = await action.message.edit_media(media,reply_markup=cansel)
         await state.update_data(wishlist_message_id=wishlist_message.message_id)
-        await action.message.edit_text(f"Введите номер фигурки которую хотите удалить",reply_markup=cansel)
         await state.set_state(States.waiting_minifigure_number_to_delite)
         await state.update_data(wish_list_name=wish_list_name)
     else:
