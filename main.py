@@ -27,6 +27,8 @@ async def command_start(action):
         "tg_id": action.from_user.id
     })
     mytext = str(user)
+    await action.answer(f"```\n{mytext}\n```", parse_mode="Markdown")
+
 
 @mydispatcher.message(F.text=="/start")
 async def command_start(action):
