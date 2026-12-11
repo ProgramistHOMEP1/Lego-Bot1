@@ -99,18 +99,27 @@ async def process_name(action,state: FSMContext):
     await action.message.edit_text(f"Выберите виш-лист из которого хотите удалить минифигурку",reply_markup=delete_minifigures_from_wishlist_keyboard(wish_lists=names),parse_mode="Markdown")
     await state.set_state(States.waiting_wishlist_name_to_delite_minifigure)
 
-@minifigurs_router.callback_query(F.data.startswith("dalete_minifigures_from_"))
+@minifigurs_router.callback_query(F.data.startswith("delete_minifigures_from_"))
 async def process_name(action: Message,state: FSMContext):
+    wish_list_name = action.data.replace("delete_minifigures_from_", "")
+    
     path = (f"users_minifigures_photos/{action.from_user.id}")
     everything_about_user = (os.listdir(path))
     if action.text in everything_about_user:
-        wishlist_message = await action.answer_photo(FSInputFile(f"users_minifigures_photos/{action.from_user.id}/{action.text}/wishlist.png"),reply_markup=minifigures_keyboard)
+        wishlist_message = await action.answer_photo(FSInputFile(f"users_minifigures_photos/{action.from_user.id}/{wish_list_name}/wishlist.png"),reply_markup=minifigures_keyboard)
         await state.update_data(wishlist_message_id=wishlist_message.message_id)
         await action.message.edit_text(f"Введите номер фигурки которую хотите удалить",reply_markup=cansel)
         await state.set_state(States.waiting_minifigure_number_to_delite)
-        await state.update_data(wish_list_name=action.text)
+        await state.update_data(wish_list_name=wish_list_name)
     else:
         await action.message.edit_text(f"Извините, похоже такого виш-листа не существует!",reply_markup=minifigures_keyboard)
+
+
+# Домашнее задание::
+
+# При удалении фигурки из вишлиста по нажатию на кнопку самого вишлиста 
+# получать название вишлиста из callback_data кнопки (ТАКЖЕ КАК БЫЛО В ДОБАВЛЕНИИ)
+
 
 
 @minifigurs_router.message(States.waiting_minifigure_number_to_delite)

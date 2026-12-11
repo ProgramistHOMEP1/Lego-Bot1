@@ -47,7 +47,7 @@ def new_minifigures_wishlist_keyboard(wish_lists):
 def delete_minifigures_from_wishlist_keyboard(wish_lists):
     keyboard = []
     for wish_list in wish_lists:
-        button = [InlineKeyboardButton(text=wish_list, callback_data=f"dalete_minifigures_from_{wish_list}")]
+        button = [InlineKeyboardButton(text=wish_list, callback_data=f"delete_minifigures_from_{wish_list}")]
         keyboard.append(button)
     keyboard.append([InlineKeyboardButton(text="Отмена действия", callback_data="btn_cansel", style="danger")])
     all_wishlists = InlineKeyboardMarkup(inline_keyboard=keyboard)
