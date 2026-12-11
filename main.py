@@ -13,6 +13,8 @@ from config import mybot
 import os
 from picture_utils import set_wish_list_image_name
 from utils import get_directory_tree
+import json
+
 
 mydispatcher = Dispatcher(storage=MemoryStorage())
 
@@ -26,7 +28,7 @@ async def command_start(action):
     user = db_users.find_one(filter={
         "tg_id": action.from_user.id
     })
-    mytext = str(user)
+    mytext = json.dumps(user,indent=4)
     await action.answer(f"```\n{mytext}\n```", parse_mode="Markdown")
 
 
