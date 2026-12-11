@@ -53,8 +53,5 @@ def delete_minifigures_from_wishlist_keyboard(wish_lists):
     all_wishlists = InlineKeyboardMarkup(inline_keyboard=keyboard)
     return all_wishlists
 
-# Домашнее задание:
 
-# После заполнения списка кнопок необходимо создать клавиатуру InlineKeyboardMarkup и вернуть её в качестве результата работы
-
-# + попробовать применить при добавлении фигурки в вш
+# def choose_minifigure_number_to_delete(wish_list):

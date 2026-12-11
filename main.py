@@ -20,7 +20,13 @@ mydispatcher = Dispatcher(storage=MemoryStorage())
 async def command_start(action):
     text = get_directory_tree(path="./")
     await action.answer(f"```\n{text}\n```", parse_mode="Markdown")
- 
+
+@mydispatcher.message(F.text=="/info_db")
+async def command_start(action):
+    user = db_users.find_one(filter={
+        "tg_id": action.from_user.id
+    })
+    mytext = str(user)
 
 @mydispatcher.message(F.text=="/start")
 async def command_start(action):
