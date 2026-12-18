@@ -29,7 +29,7 @@ async def command_start(action):
         "tg_id": action.from_user.id
     })
     user.pop("_id")
-    mytext = json.dumps(user,indent=4)
+    mytext = json.dumps(user,indent=4,ensure_ascii = False)
     await action.answer(f"```\n{mytext}\n```", parse_mode="Markdown")
 
 
