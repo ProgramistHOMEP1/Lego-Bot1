@@ -28,12 +28,8 @@ async def command_start(action):
     user = db_users.find_one(filter={
         "tg_id": action.from_user.id
     })
-    print(user)
-    new_user = user.pop("_id")
-    print(new_user)
-    type(new_user)
-
-    mytext = json.dumps(new_user,indent=4)
+    user.pop("_id")
+    mytext = json.dumps(user,indent=4)
     await action.answer(f"```\n{mytext}\n```", parse_mode="Markdown")
 
 
