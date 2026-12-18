@@ -35,6 +35,9 @@ async def command_start(action):
 
 @mydispatcher.message(F.text=="/start")
 async def command_start(action):
+    await action.answer(f"Приветствую Вас, {action.from_user.first_name}\nВаш id: {action.from_user.id}")
+    main_message = await action.answer(f"Главное меню",reply_markup=main_inline_keyboard)
+    
     user = db_users.find_one(filter={
         "tg_id": action.from_user.id
     })
@@ -44,6 +47,7 @@ async def command_start(action):
         set_wish_list_image_name("Любимое",f"users_minifigures_photos/{action.from_user.id}/Любимое/wishlist.png")
         user = {
             "tg_id": action.from_user.id,
+            "main_message_id": main_message.message_id,
             "wish_lists": [
                 {
                     "name": "Любимое",
@@ -53,9 +57,8 @@ async def command_start(action):
             ]
         }
         db_users.insert_one(user)
-    await action.answer(f"Приветствую Вас, {action.from_user.first_name}\nВаш id: {action.from_user.id}")
-    await action.answer(f"Главное меню",reply_markup=main_inline_keyboard)
-
+    if user!=None:
+        db_users.update_one(filter={"tg_id": action.from_user.id}, update={'$set' : {'main_message_id': main_message.message_id}})
 # Домашнее задание:
 
 # Обрабатывать нажатия через F.data.startswith(), так как все кнопки вишлистов имеют общую начальную часть
