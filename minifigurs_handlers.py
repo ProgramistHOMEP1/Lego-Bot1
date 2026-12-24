@@ -16,7 +16,7 @@ import os
 from picture_utils import crop_to_rectangle, paste_picture_to_wishlist
 from os import remove
 from picture_utils import set_wish_list_image_name
-from inline_buttons import cansel, new_minifigures_wishlist_keyboard, delete_minifigures_from_wishlist_keyboard
+from inline_buttons import cansel, new_minifigures_wishlist_keyboard, delete_minifigures_from_wishlist_keyboard, back_to_main_keyboard
 
 
 
@@ -86,7 +86,11 @@ async def process_name(action,state: FSMContext):
 
     await state.clear()
     await action.delete()
-    await action.edit_text(f"Минифигурка успешно добавлена в виш-лист «{full_data['wish_list_name']}»!",reply_markup=minifigures_keyboard)
+
+
+    media = InputMediaPhoto(media=FSInputFile(f"users_minifigures_photos/{action.from_user.id}/{full_data['wish_list_name']}/wishlist.png"),caption="Минифигурка успешно добавлена в виш-лист!")
+    await mybot.edit_message_media(media,reply_markup=back_to_main_keyboard)
+    # await action.edit_text(f"Минифигурка успешно добавлена в виш-лист «{full_data['wish_list_name']}»!",reply_markup=minifigures_keyboard)
 
 # ----------------------------------------УДАЛЕНИЕ ФИГУРКИ ИЗ ВИШ ЛИСТА-----------------
 @minifigurs_router.callback_query(F.data == ("btn_delete_minifigure_from_wishlist"))
