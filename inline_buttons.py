@@ -35,7 +35,7 @@ cansel = InlineKeyboardMarkup(inline_keyboard=[
 ])
 
 back_to_main_keyboard = InlineKeyboardMarkup(inline_keyboard=[
-[InlineKeyboardButton(text="Вернуться в главное меню", callback_data="btn_main_menu", style="success")]
+[InlineKeyboardButton(text="Вернуться в главное меню", callback_data="btn_main_menu_delete", style="success")]
 
 ])
 def new_minifigures_wishlist_keyboard(wish_lists):

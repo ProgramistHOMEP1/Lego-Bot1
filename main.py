@@ -76,14 +76,20 @@ async def command_ping(action):
 # --------------------------------КНОПОЧКИ ФИГУРОК----------------------------------
 
 
-# Домашнее задание:
+@mydispatcher.callback_query(F.data == ("btn_main_menu_delete"))
+async def process_name(action,state: FSMContext):
+    await action.message.edit_text(f"Функции минифигурок",reply_markup=minifigures_keyboard)
 
-# После заполнения списка кнопок необходимо создать клавиатуру InlineKeyboardMarkup и вернуть её в качестве результата работы
-
-# + попробовать применить при добавлении фигурки в вш
-
-
-
+    user = db_users.find_one(filter={
+                "tg_id": action.from_user.id
+        })
+    
+    await mybot.delete_message(
+        message_id=user["main_message_id"],
+        chat_id=action.chat.id
+        )
+    main_message = await action.answer(f"Главное меню",reply_markup=main_inline_keyboard)
+    db_users.update_one(filter={"tg_id": action.from_user.id}, update={'$set' : {'main_message_id': main_message.message_id}})
 
 
 @mydispatcher.callback_query(F.data == "btn_cansel")

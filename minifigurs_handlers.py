@@ -98,7 +98,7 @@ async def process_name(action,state: FSMContext):
         message_id=user["main_message_id"],
         chat_id=action.chat.id
         )
-    # await action.edit_text(f"Минифигурка успешно добавлена в виш-лист «{full_data['wish_list_name']}»!",reply_markup=minifigures_keyboard)
+
 
 # ----------------------------------------УДАЛЕНИЕ ФИГУРКИ ИЗ ВИШ ЛИСТА-----------------
 @minifigurs_router.callback_query(F.data == ("btn_delete_minifigure_from_wishlist"))
