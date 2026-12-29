@@ -85,7 +85,7 @@ async def process_name(action,state: FSMContext):
     
     await mybot.delete_message(
         message_id=user["main_message_id"],
-        chat_id=action.chat.id
+        chat_id=action.message.chat.id
         )
     main_message = await action.answer(f"Главное меню",reply_markup=main_inline_keyboard)
     db_users.update_one(filter={"tg_id": action.from_user.id}, update={'$set' : {'main_message_id': main_message.message_id}})
