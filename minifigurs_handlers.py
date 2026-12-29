@@ -86,10 +86,18 @@ async def process_name(action,state: FSMContext):
 
     await state.clear()
     await action.delete()
+    user = db_users.find_one(filter={
+            "tg_id": action.main_message_id
+    })
 
 
     media = InputMediaPhoto(media=FSInputFile(f"users_minifigures_photos/{action.from_user.id}/{full_data['wish_list_name']}/wishlist.png"),caption="Минифигурка успешно добавлена в виш-лист!")
-    await mybot.edit_message_media(media,reply_markup=back_to_main_keyboard)
+    await mybot.edit_message_media(
+        media=media,
+        reply_markup=back_to_main_keyboard,
+        message_id=user["main_message_id"],
+        chat_id=action.chat.id
+        )
     # await action.edit_text(f"Минифигурка успешно добавлена в виш-лист «{full_data['wish_list_name']}»!",reply_markup=minifigures_keyboard)
 
 # ----------------------------------------УДАЛЕНИЕ ФИГУРКИ ИЗ ВИШ ЛИСТА-----------------
