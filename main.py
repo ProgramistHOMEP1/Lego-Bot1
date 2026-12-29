@@ -78,8 +78,7 @@ async def command_ping(action):
 
 @mydispatcher.callback_query(F.data == ("btn_main_menu_delete"))
 async def process_name(action,state: FSMContext):
-    await action.message.edit_text(f"Функции минифигурок",reply_markup=minifigures_keyboard)
-
+  
     user = db_users.find_one(filter={
                 "tg_id": action.from_user.id
         })
