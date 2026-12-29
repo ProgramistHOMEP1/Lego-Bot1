@@ -87,7 +87,7 @@ async def process_name(action,state: FSMContext):
     await state.clear()
     await action.delete()
     user = db_users.find_one(filter={
-            "tg_id": action.from_user_id
+            "tg_id": action.from_user.id
     })
 
 
